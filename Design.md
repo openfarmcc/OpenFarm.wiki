@@ -12,3 +12,7 @@ Designs have been largely landed on, but feel free to start new conversations ab
 ### Page Designs
 
 Have a look at the designs currently on [Drive](https://drive.google.com/open?id=0B-wExYzQcnp3cVZvZ3JXb3FDZTg&authuser=0).
+
+### Iconography
+
+OpenFarm uses a set of icons. They're on [Drive](https://drive.google.com/folderview?id=0B-wExYzQcnp3dzBnMVhzX19QR1E&usp=sharing)
