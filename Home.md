@@ -22,4 +22,5 @@ ToDo:
 
 ### Community Resources
 
-* Code of Conduct? One idea is the [Contributor Covenant](https://github.com/Bantik/contributor_covenant/blob/master/CODE_OF_CONDUCT.md)
+* Code of Conduct. It's being discussed at [Loomio](https://www.loomio.org/d/BJpTecMh/code-of-conduct)
+* Project Goals. Still in development, have a look [on the wiki](https://github.com/FarmBot/OpenFarm/wiki/https://github.com/FarmBot/OpenFarm/wiki/Project-Roadmap).
