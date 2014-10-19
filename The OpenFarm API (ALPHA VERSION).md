@@ -1,0 +1,18 @@
+## Overview
+
+OpenFarm provides users with a publicly accessible RESTful JSON API. **This API is still in an alpha state**. The API can and will change abruptly and without notice.
+
+## Token Authentication
+
+Currently, the API supports authentication via token authentication. Tokens auto expire 30 days after their creation date, at which point a user must re-authenticate with the server.
+
+ * [Create a token](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#post-apitoken)
+ * [Destroy a token](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#delete-apitoken)
+
+The OpenFarm API supports authentication
+
+## API Usage Examples
+
+We use an automatic documentation generator that shows example API requests based off of test cases in our test suite.
+
+You can view all possible API interactions in [the API documentation file](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md)
