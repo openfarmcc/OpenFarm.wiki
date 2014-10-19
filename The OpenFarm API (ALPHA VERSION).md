@@ -13,7 +13,9 @@ Currently, the API supports authentication via token authentication. Tokens auto
  * [Create a token](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#post-apitoken)
  * [Destroy a token](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#delete-apitoken)
 
-The OpenFarm API supports authentication
+Auth tokens are inserted as a request header with the following format: `Authorization: Token token=YOUR_TOKEN_HERE`.
+
+Example: `Authorization: Token token=fred@yahoo.com:123xycsefsdfsdfsdffs`
 
 ## API Usage Examples
 
