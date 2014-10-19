@@ -2,6 +2,10 @@
 
 OpenFarm provides users with a publicly accessible RESTful JSON API. **This API is still in an alpha state**. The API can and will change abruptly and without notice.
 
+## Cross Origin Resource Sharing (CORS)
+
+The OpenFarm API [supports CORS](http://enable-cors.org/). This means that browsers can contact the OpenFarm API directly without the need of a trusted proxy / intermediary on the backend.
+
 ## Token Authentication
 
 Currently, the API supports authentication via token authentication. Tokens auto expire 30 days after their creation date, at which point a user must re-authenticate with the server.
