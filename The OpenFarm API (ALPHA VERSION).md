@@ -19,4 +19,10 @@ The OpenFarm API supports authentication
 
 We use an automatic documentation generator that shows example API requests based off of test cases in our test suite.
 
+#### Some usage examples:
+ 
+ * [Find a Crop](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#get-apicrops)
+ * [Create a Guide (with an image)](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#post-apiguides-1)
+ * [Update a Guide](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#put-apiguides5443cfd9736d61104bd00000)
+
 You can view all possible API interactions in [the API documentation file](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md)
