@@ -8,4 +8,4 @@
 
 ##Server Errors
 * **500 Internal Server Error**
-  * 500 errors can happen for a myriad of reasons. If you just started running a server by executing `rails s` and are immediately getting this error, it's likely your mongo database is not running. This can be done by manually running `monogod -dbpath db` in your OpenFarm directory, or better yet, if you use [Homebrew](http://brew.sh/) run `brew services start mongodb`. To see your list of currently running brew background services run `brew services list`. 
+  * 500 errors can happen for a myriad of reasons. If you just started running a server by executing `rails s` and are immediately getting this error, it's likely your mongo database is not running. Start the database by manually running `monogod -dbpath db` in your OpenFarm directory, or better yet, if you use [Homebrew](http://brew.sh/) run `brew services start mongodb`. To see your list of currently running brew background services run `brew services list`. 
