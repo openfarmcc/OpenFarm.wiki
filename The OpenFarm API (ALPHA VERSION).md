@@ -23,7 +23,7 @@ Example: `Authorization: Token token=fred@yahoo.com:123xycsefsdfsdfsdffs`
 
  1. Host the image somewhere else (Your own server, Imgur, Photobucket, Flickr, whatever...)
 
- 2. Post the fully formed image URL to the API as an attribute (Eg: if you are making a `guide` set `{"featured_image":"http://lolcats.com/icanhaz.png"}` within the appropriate field.
+ 2. Post the fully formed image URL to the API as an attribute (Eg: if you are making a `guide` set `{"featured_image":"http://lolcats.com/icanhaz.png"}` within the appropriate field. [Here is an example from the API docs](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#post-apiguides-1).
 
  3. A background worker will come download the supplied URL and copy it over to our file hosting server with via delayed job.
 
