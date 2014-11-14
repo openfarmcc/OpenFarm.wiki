@@ -16,3 +16,5 @@
 * **500 Internal Server Error**
   * 500 errors can happen for a myriad of reasons. If you just started running a server by executing `rails s` and are immediately getting this error, it's likely your mongo database is not running. Start the database by manually running `monogod -dbpath db` in your OpenFarm directory, or better yet, if you use [Homebrew](http://brew.sh/) run `brew services start mongodb`. To see your list of currently running brew background services run `brew services list`.
 
+## Failed to connect to localhost port 9200: Connection refused
+* This is a problem with Elasticsearch. It's either not running on your system, or if it is (if `curl http://localhost:9200` returns a 200 status), we've seen that setting your environnment var to point explicitely to the right location somehow magically cures it: `ENV['ELASTICSEARCH_URL'] = 'http://127.0.0.1:9200'` in `app_environment_variables.rb`.
