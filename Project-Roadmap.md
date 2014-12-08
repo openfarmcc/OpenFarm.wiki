@@ -1,4 +1,10 @@
+# Project Roadmap Doc
+
+[Project Roadmap](https://docs.google.com/spreadsheets/d/13_VQDOm8HpM49Ql3HyNfL9ut5JlqbLEDA9yEk5OqgqU)
+
 # What is this?
+
+*Warning: This is still under editing*
 
 The primary goal of OpenFarm is to create an online database of plant and crop growing information freely accessible and usable by anyone.
 
