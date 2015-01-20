@@ -17,7 +17,7 @@ First thoughts are [in the issues](https://github.com/FarmBot/OpenFarm/issues/69
 
 ### Design Resources
 
-All current (known-of) design resources are referenced on the [Design page](https://github.com/FarmBot/OpenFarm/wiki/Design) of the wiki.
+All current (known-of) design resources are referenced on the [[Design page|Design]] of the wiki.
 
 ToDo: 
 * Design Tiles
@@ -25,4 +25,4 @@ ToDo:
 ### Community Resources
 
 * Code of Conduct. It's been published [on the site](https://openfarm.cc/pages/code_of_conduct?locale=pages). If you have any thoughts, [Loomio](https://www.loomio.org/d/BJpTecMh/code-of-conduct) is the place.
-* Project Goals. Still in development, have a look [on the wiki](https://github.com/FarmBot/OpenFarm/wiki/https://github.com/FarmBot/OpenFarm/wiki/Project-Roadmap). These have been hashed out in a couple of meetings, and an update will be forthcoming.
+* Project Goals. Still in development, have a look [[on the wiki|Project Roadmap]]. These have been hashed out in a couple of meetings, and an update will be forthcoming.
