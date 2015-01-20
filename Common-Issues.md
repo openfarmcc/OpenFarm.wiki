@@ -7,6 +7,8 @@
   * If you are running OSX Mavericks or Yosemite (10.9 or 10.10) `therubyracer` gem can have trouble installing its dependency `libv8`. ~~Explicitly building this version of the libv8 gem can help, as explained on [this StackOverflow post](http://stackoverflow.com/questions/24081473/how-to-install-therubyracer-gem-on-10-10-yosemite).~~ Try running `bundle update libv8` before running `bundle install`.
 * **A Syntax Error in SASS files**
   * We haven't identified why, but sprockets 2.11.0 is having some issues. 2.10.1 is known to work.
+* Can't install 'patron' gem
+  * LINUX USERS: Run `sudo apt-get install libcurl4-gnutls-dev` on linux machines. Patron requires that as a dependency.
 * **Tests fail**
   * This is probably because your version of rspec is having dependency issues with capybara. This is known to happen with rspec 3.x. Rspec 2.14.8 works. 
 
