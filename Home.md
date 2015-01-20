@@ -4,7 +4,7 @@ We're going to be putting together code style guides, content style guides, desi
 
 ### Installation
 
-We've got a thorough walkthrough of how to install and run everything on Ubuntu. [It's here]().
+We've got a thorough walkthrough of how to install and run everything on Ubuntu. [[It's here|Install & Run on Ubuntu]].
 
 ### Code Style Guides
 
