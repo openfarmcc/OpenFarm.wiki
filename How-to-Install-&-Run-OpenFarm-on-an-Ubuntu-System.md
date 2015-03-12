@@ -142,6 +142,16 @@ If you get an error of this sort, try re-bundling with the following command:
 bundle install
 ```
 
+### Failed: Connection timed out
+A failure of this sort will look something like this:
+```
+Gem::RemoteFetcher::FetchError: Errno::ETIMEDOUT: Connection timed out - connect(2) for "rubygems.org" port 443 (https://rubygems.org/gems/railties-4.0.2.gem)
+An error occurred while installing railties (4.0.2), and Bundler cannot
+continue.
+Make sure that `gem install railties -v '4.0.2'` succeeds before bundling.
+```
+This usually indicates a transient network error. Try issuing the bundle command again or perhaps waiting a while first to see if the problem goes away before reissuing the command.
+
 ### Failed: An error occurred while installing tzinfo
 An error of this sort will look something like this:
 ```
