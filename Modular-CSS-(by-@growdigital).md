@@ -4,14 +4,16 @@ Modular CSS abstracts CSS functionality into re-usable classes. It also plays ni
 
 ## Re-usable CSS
 
-Only use classes, not IDs. And keep the specificity as flat as possible. For example, style a button with:
+Only use classes, not IDs, when defining styles.
+
+Keep the specificity as flat as possible, by which I mean that you should not specify the element type in addition to the class unless this is necessary. For example, if you style a button with:
 
 ```
 .Button          { border-radius: 3px; }
 .Button--primary { background-color: blue; }
 ```
 
-This means you can style all sorts of HTML:
+You can then use these styles on a variety of button-like elements without regard to their HTML element type, for example:
 
 ```
 <input class="Button" type="submit">
@@ -19,7 +21,11 @@ This means you can style all sorts of HTML:
 <a class="Button" href="somewhereovertherainbow.html">I Am A Button</a>
 ```
 
-For a label plus the accompanying input field, you'd have a file called `TextField.scss`. This would style all text fields, along with their labels. The **component** is `.TextField`, a component **modifier** is `.TextField--special`, and a component **descendant** would be `.TextField-label`:
+For a label plus the accompanying input field, you&#8217;d have a file called `TextField.scss`. This would style all text fields, along with their labels.
+
+* A class name for a **component** looks like <tt>.<i>componentName</i></tt>, for example: `.TextField`
+* A class name for a component **modifier** looks like <tt>.<i>componentName</i>--<i>modifier</i></tt>, for example: `.TextField--special`
+* A class name for a component **descendant** looks like <tt>.<i>componentName</i>-<i>descendentName</i></tt>, for example: `.TextField-label`:
 
 ```
 .TextField          { background-color: yellow; }
@@ -28,7 +34,7 @@ For a label plus the accompanying input field, you'd have a file called `TextFie
 .TextField-input    { display: inline-block; }
 ```
 
-The HTML would look something like:
+An example of HTML containing such components would look something like this:
 ```
 <div class="TextField TextField--special">
   <label class="TextField-label">Name</label>
@@ -38,7 +44,7 @@ The HTML would look something like:
 
 ## Folder structure
 
-Using [Sass globbing](https://github.com/chriseppstein/sass-globbing) means that the individual CSS modules can be organised in some sensical way. Currently, I divide up modules into `Components` (big blocks that are made up of other modules), `Graphics` (the 'look and feel' elements), Objects (the layout and positioning parts) and `UI` (form elements, buttons, navigation, widgety things). 
+By using [Sass globbing](https://github.com/chriseppstein/sass-globbing) you can organize the individual CSS modules in some sensible way. Currently, I divide up modules into `Components` (big blocks that are made up of other modules), `Graphics` (the &ldquo;look and feel&rdquo; elements), `Objects` (the layout and positioning parts) and `UI` (form elements, buttons, navigation, widgety things). 
 
 ```
 ── modules
@@ -61,11 +67,11 @@ Using [Sass globbing](https://github.com/chriseppstein/sass-globbing) means that
    └── app.scss
 ```
 
-The beauty of this method is that it's easy to find stuff. You want style a new button style? `Button.scss` in your favourite text editor.
+The beauty of this method is that it makes it easy for you to find stuff. Do you want to style a new button style? `Button.scss` in your favourite text editor.
 
 ## Style guide
 
-It also means that is a relative breeze to generate a style guide app **from the directory structure itself**. It also means that if the directory structure doesn't fit, you can move and rename directories with relative impunity.
+This also means that is a relative breeze to generate a style guide app **from the directory structure itself**. It also means that if the directory structure doesn&#8217;t fit, you can move and rename directories with relative impunity.
 
 ## Further reading
 
