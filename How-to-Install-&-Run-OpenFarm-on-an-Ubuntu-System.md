@@ -40,7 +40,11 @@ To install OpenFarm, enter these commands:
 git clone https://github.com/openfarmcc/OpenFarm.git
 cd OpenFarm
 bundle install
+rails s &
+rake db:setup
 ```
+
+The server won&#8217;t actually function properly yet (you&#8217;ll get an &ldquo;internal server error&rdquo; if you try to visit http://127.0.0.1:3000/ in your browser) because you have not completed the setup of its configuration, but you're most of the way there now.
 
 # Troubleshooting
 ### Failed: Your Ruby version is 1.9.3, but your Gemfile specified 2.2.0 
@@ -77,11 +81,17 @@ If you get an error of this sort, you may need to install [patron](https://rubyg
 sudo gem install patron
 ```
 
-### Failed because cannot find libcurl
-If you get an error of this sort, you may need to install [libcurl](http://curl.haxx.se/libcurl/) separately. Do this with the following commands:
+#### Failed because cannot find libcurl
+If your attempt to install patron fails with an error of this sort, you may need to first install [libcurl](http://curl.haxx.se/libcurl/) separately. Do this with the following command:
 ```bash
 sudo apt-get install libcurl3 libcurl3-gnutls libcurl4-openssl-dev
+```
+Then attempt to install patron again:
+```bash
 sudo gem install patron
+```
+And finally, reattempt the bundle:
+```bash
 bundle install
 rake db:setup
 echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
@@ -96,9 +106,9 @@ This is a problem with ElasticSearch. This may be because it is not running. You
 ```bash
 curl http://localhost:9200
 ```
-If that command returns a 200 HTTP status code, ElasticSearch is running. If you instead see a message like "curl: (7) Failed to connect to localhost port 9200: Connection refused" this indicates that ElasticSearch is not running.
+If that command returns a 200 HTTP status code, ElasticSearch is running. If you instead see a message like "curl: (7) Failed to connect to localhost port 9200: Connection refused" this indicates that ElasticSearch is probably not running.
 
-If ElasticSearch is running but you still encounter this error, try setting an environment variable to explicitly point to the correct location by adding the following line to the file `config/app_environment_variables.rb`:
+If ElasticSearch _is_ running but you still encounter this error, try setting an environment variable to explicitly point to the correct location by adding the following line to the file `config/app_environment_variables.rb` (create the file if it does not already exist):
 ```ruby
 ENV['ELASTICSEARCH_URL'] = 'http://127.0.0.1:9200'
 ```
