@@ -74,6 +74,9 @@ rvm --default use 2.2.0
 And try again:
 ```bash
 bundle install
+rake db:setup
+echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
+rails s
 ```
 
 ### Failed due to gem 'patron' failing
@@ -91,14 +94,11 @@ Then attempt to install patron again:
 ```bash
 sudo gem install patron
 ```
-And finally, reattempt the bundle:
+And finally, reattempt the process:
 ```bash
 bundle install
 rake db:setup
 echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
-```
-Then start the server:
-```bash
 rails s
 ```
 
@@ -118,6 +118,13 @@ If ElasticSearch is _not_ running, you can start it with the following command:
 ```bash
 sudo /etc/init.d/elasticsearch start
 ```
+Then try the bundle process again:
+```bash
+bundle install
+rake db:setup
+echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
+rails s
+```
 
 ### Failed due to Java not being installed
 If the process fails because Java is not installed, install it with the following commands:
@@ -136,6 +143,9 @@ sudo /etc/init.d/elasticsearch start
 ```
 And finally start the server:
 ```bash
+bundle install
+rake db:setup
+echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
 rails s
 ```
 
@@ -147,10 +157,13 @@ Failed - /home/roryaronson/.rvm/rubies/ruby-2.1.3/lib/ruby/site_ruby/2.1.0/rubyg
 	from /usr/bin/rails:7:in `<main>' 
 ```
 
-If you get an error of this sort, try re-bundling with the following command:
+If you get an error of this sort, try re-bundling and continuing from there:
 
 ```bash
 bundle install
+rake db:setup
+echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
+rails s
 ```
 
 ### Failed: Connection timed out
@@ -185,10 +198,8 @@ bundle install
 ```
 Next, try starting the server:
 ```bash
-rails s
-```
-If this succeeds, the next step is to issue the following command:
-```bash
 rake db:setup
+echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
+rails s
 ```
 That should do the trick.
