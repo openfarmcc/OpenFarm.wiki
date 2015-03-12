@@ -19,17 +19,17 @@ This setup is slightly more complicated than a direct upload setup, but creates 
 ## A Step-by-Step Guide to Client-Side Setup for S3
 
  1. Create a new S3 bucket. ([Search Google](https://www.google.com/search?q=how+to+create+a+new+s3+bucket&oq=how+to+create+a+new+s3+bucket) if you don&#8217;t know how to do this.)
- 1. Paste the config listed under "CORS Config" by clicking "Edit CORS config" under "Permissions" within the Bucket settings panel.
- 1. Create an IAM user for the S3 bucket (click under "My Account" => "Security Credentials" in the top right). BE SURE TO COPY THE CREDENTIALS NOW. IT IS YOUR ONLY CHANCE TO DO SO.
- 1. Paste the credentials into `app_environment_variables.rb` See `app_environment_variables.rb.example` for more info.
- 1. Create the IAM permissions listed in "IAM Policy - Client" below.
- 1. Create the IAM permissions listed in "IAM Policy - Client" below.
+ 1. In the Bucket settings panel, select **Permissions** > **Edit CORS config**. Paste in the configuration XML snippet shown below on this page under the heading &ldquo;CORS Config&rdquo;.
+ 1. Create an IAM user for the S3 bucket (click under **My Account** > **Security Credentials** in the top right). _Be sure to copy these credentials now. It is your only chance to do so._
+ 1. Paste the credentials into the file `config/app_environment_variables.rb`. See `config/app_environment_variables.rb.example` for more information on how to set up this file correctly.
+ 1. Create the IAM permissions listed in the &ldquo;IAM Policy - Client&rdquo; section below.
+ 1. Create the IAM permissions listed in the &ldquo;IAM Policy - Server&rdquo; section below.
  1. Your bucket should be ready to take uploads at this point.
- 1. (Suggested, not required) Under the 'lifecycle' tab in your S3 bucket, set objects within `temp/` to expire after a day. If you don't do this, they will pile up.
- 1. Raise an issue when this doesn't work.
+ 1. (Suggested, not required) Under the **lifecycle** tab in your S3 bucket, set objects within `temp/` to expire after a day. If you don&#8217;t do this, they will pile up.
+ 1. Raise an issue when this doesn&#8217;t work.
 
 ### CORS Config
-
+This is the XML snippet you should paste into your CORS config in the course of following the instructions above:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
@@ -44,7 +44,9 @@ This setup is slightly more complicated than a direct upload setup, but creates 
 
 ### IAM Policy - Client
 
-**Note:** You need to replace the part that says `YOUR_NAME_HERE`.
+These are the IAM client permissions you should set in the course of following the instructions above.
+
+**Note:** You need to replace the part that says `YOUR_NAME_HERE` with your name.
 
 ```json
 {
@@ -59,10 +61,11 @@ This setup is slightly more complicated than a direct upload setup, but creates 
 }
 ```
 
-
 ### IAM Policy - Server
 
-**Note:** You need to replace the part that says `YOUR_NAME_HERE`.
+These are the IAM server permissions you should set in the course of following the instructions above.
+
+**Note:** You need to replace the part that says `YOUR_NAME_HERE` with your name.
 
 ```json
 {
