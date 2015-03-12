@@ -40,11 +40,12 @@ To install OpenFarm, enter these commands:
 git clone https://github.com/openfarmcc/OpenFarm.git
 cd OpenFarm
 bundle install
-rails s &
 rake db:setup
+echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
+rails s
 ```
 
-The server won&#8217;t actually function properly yet (you&#8217;ll get an &ldquo;internal server error&rdquo; if you try to visit http://127.0.0.1:3000/ in your browser) because you have not completed the setup of its configuration, but you're most of the way there now.
+Then, visit [http://127.0.0.1:3000/](http://127.0.0.1:3000/) in your browser to see the OpenFarm web application running on your local machine.
 
 # Troubleshooting
 ### Failed: Your Ruby version is 1.9.3, but your Gemfile specified 2.2.0 
