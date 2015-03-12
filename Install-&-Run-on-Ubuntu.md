@@ -1,77 +1,112 @@
-(For now just a copy-paste from Rory's doc)
+Follow these instructions to install and run OpenFarm (and the software it depends on) on an Ubuntu-like Linux system:
 
-GIT
-```sudo apt-get install git```
+### 1. Install [Git](http://git-scm.com/)
+```
+sudo apt-get install git
+```
 
-RUBY
-```sudo apt-get install ruby```
+### 2. Install [Ruby](https://www.ruby-lang.org/)
+```
+sudo apt-get install ruby
+```
 
-RAILS
-```sudo apt-get install rails```
+### 3. Install [Rails](http://rubyonrails.org/)
+```
+sudo apt-get install rails
+```
 
-ELASTICSEARCH
-```wget -qO - https://packages.elasticsearch.org/GPG-KEY-elasticsearch | sudo apt-key add -```
+### 4. Install [ElasticSearch](https://www.elastic.co/)
+This is more complex as ElasticSearch is not found in standard Ubuntu repositories. If you try to simply ```apt-get install``` you will see the error &ldquo;E: Unable to locate package elasticsearch&rdquo;. Instead, enter the following commands, which will add ElasticSearch&#8217;s repository to apt and will install and configure ElasticSearch appropriately:
 
-```sudo add-apt-repository "deb http://packages.elasticsearch.org/elasticsearch/1.4/debian stable main"```
+```
+wget -qO - https://packages.elasticsearch.org/GPG-KEY-elasticsearch | sudo apt-key add -
+sudo add-apt-repository "deb http://packages.elasticsearch.org/elasticsearch/1.4/debian stable main"
+sudo apt-get update && sudo apt-get install elasticsearch
+sudo update-rc.d elasticsearch defaults 95 10
+```
 
-```sudo apt-get update && sudo apt-get install elasticsearch```
-
-```sudo update-rc.d elasticsearch defaults 95 10```
-
-MONGO
-```sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
-
+### 5. Install [MongoDB](http://www.mongodb.org/)
+Use the following commands to install MongoDB:
+```
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
 echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
-
 sudo apt-get update
-
-sudo apt-get install -y mongodb-org```
-
-OPENFARM
+sudo apt-get install -y mongodb-org
 ```
-$ git clone https://github.com/openfarmcc/OpenFarm.git
-$ cd OpenFarm
-$ bundle install
+
+### 6. Install OpenFarm itself
+To install OpenFarm, enter these commands:
 ```
-# Failed: Your Ruby version is 1.9.3, but your Gemfile specified 2.1.3 
-RVM
-```gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3
+git clone https://github.com/openfarmcc/OpenFarm.git
+cd OpenFarm
+bundle install
+```
+
+# Troubleshooting
+### Failed: Your Ruby version is 1.9.3, but your Gemfile specified 2.1.3 
+First, install [RVM](https://rvm.io/):
+```
+gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3
 sudo apt-get install curl
-\curl -sSL https://get.rvm.io | bash -s stable
-# Restart console for rvm commands to work
+curl -sSL https://get.rvm.io | bash -s stable
+```
+Then restart your terminal so that RVM commands will work, and issue this command:
+```
 rvm install 2.1.3
 ```
-ADJUST CONSOLE SETTINGS
-	1.	Open console 
-	2.	Select Edit -> Profile Preferences 
-	3.	Select tab: Title and Command 
-	4.	Check box 'Run command as a login shell' 
-	5.	Restart terminal 
-OPENFARM
+Next, adjust your terminal (a.k.a. shell, console) settings:
+ 1. Open a terminal, or click on your terminal so that it gets focus.
+ 1. From the terminal application menu, select **Edit** > **Profile Preferences**.
+ 1. Select the **Title and Command** tab.
+ 1. Check the box labeled **Run command as a login shell**.
+ 1. Exit and restart the terminal.
+
+Next, adjust OpenFarm:
 ```
 cd OpenFarm
 rvm --default use 2.1.3 
 bundle install
 ```
-Failed due to gem 'patron' failing
-```sudo gem install patron```
-Failed because cannot find libcurl
+
+### Failed due to gem 'patron' failing
+If you get an error of this sort, you may need to install [patron](https://rubygems.org/gems/patron) separately. Do this with the following command:
+```
+sudo gem install patron
+```
+
+### Failed because cannot find libcurl
+If you get an error of this sort, you may need to install [libcurl](http://curl.haxx.se/libcurl/) separately. Do this with the following commands:
 ```
 sudo apt-get install libcurl3 libcurl3-gnutls libcurl4-openssl-dev
 sudo gem install patron
 bundle install
 rake db:setup
 echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
-START SERVER
+```
+Then start the server:
+```
 rails s
 ```
-Failed, cannot connect to localhost port 9200
-Add environment variable for elastic search (https://github.com/openfarmcc/OpenFarm/wiki/Common-Issues#failed-to-connect-to-localhost-port-9200-connection-refused) – server still failed
-START ELASTIC SEARCH
+
+### Failed, cannot connect to localhost port 9200
+This is a problem with ElasticSearch. This may be because it is not running. You can check if ElasticSearch is running by issuing the following command:
+```
+curl http://localhost:9200
+```
+If that command returns a 200 HTTP status code, ElasticSearch is running. If you instead see a message like "curl: (7) Failed to connect to localhost port 9200: Connection refused" this indicates that ElasticSearch is not running.
+
+If ElasticSearch is running but you still encounter this error, try setting an environment variable to explicitly point to the correct location by adding the following line to the file app_environment_variables.rb.
+```ruby
+ENV['ELASTICSEARCH_URL'] = 'http://127.0.0.1:9200'
+```
+If ElasticSearch is _not_ running, you can start it with the following command:
+
 ```
 sudo /etc/init.d/elasticsearch start
-Failed due to Java not being installed
-INSTALL JAVA
+```
+
+### Failed due to Java not being installed
+If the process fails because Java is not installed, install it with the following commands:
 ```
 sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update
@@ -80,41 +115,56 @@ sudo apt-get install oracle-java7-installerx
 export JAVA_HOME=jdk-install-dir
 export PATH=$JAVA_HOME/bin:$PATH
 ```
-START ELASTICSEARCH
+
+Then start ElasticSearch with this command:
 ```
 sudo /etc/init.d/elasticsearch start
 ```
-START SERVER
-
+And finally start the server:
 ```
 rails s
-# Failed - /home/roryaronson/.rvm/rubies/ruby-2.1.3/lib/ruby/site_ruby/2.1.0/rubygems/core_ext/kernel_require.rb:54:in `require': cannot load such file -- rails/cli (LoadError) 
+```
+
+### Failed: "in 'require': cannot load such file"
+An error of this sort will look something like this:
+```
+Failed - /home/roryaronson/.rvm/rubies/ruby-2.1.3/lib/ruby/site_ruby/2.1.0/rubygems/core_ext/kernel_require.rb:54:in `require': cannot load such file -- rails/cli (LoadError) 
 	from /home/roryaronson/.rvm/rubies/ruby-2.1.3/lib/ruby/site_ruby/2.1.0/rubygems/core_ext/kernel_require.rb:54:in `require' 
 	from /usr/bin/rails:7:in `<main>' 
 ```
-# Try Re-bundling
+
+If you get an error of this sort, try re-bundling with the following command:
 
 ```
 bundle install
-# Failed - Gem::RemoteFetcher::FetchError: SSL_connect SYSCALL returned=5 errno=0 state=SSLv3 read server session ticket A (https://rubygems.global.ssl.fastly.net/gems/tzinfo-0.3.41.gem) 
+```
+
+### Failed: An error occurred while installing tzinfo
+An error of this sort will look something like this:
+```
+Failed - Gem::RemoteFetcher::FetchError: SSL_connect SYSCALL returned=5 errno=0 state=SSLv3 read server session ticket A (https://rubygems.global.ssl.fastly.net/gems/tzinfo-0.3.41.gem) 
 An error occurred while installing tzinfo (0.3.41), and Bundler cannot continue. 
-Make sure that `gem install tzinfo -v '0.3.41'` succeeds before bundling. 
-
+Make sure that `gem install tzinfo -v '0.3.41'` succeeds before bundling.
+```
+If you get an error of this sort, you may need to explicitly install [tzinfo](https://tzinfo.github.io/). Do this with the following command:
+```
 gem install tzinfo
-
+```
+Then re-bundle with the following command:
+```
 bundle install
 ```
-# Failed
+If that fails, one more thing you can try is to manually install the [AWS SDK](https://aws.amazon.com/sdk-for-ruby/) before making another re-bundling attempt. Do this with the following commands:
 ```
 gem install aws-sdk-v1 -v '1.55.0'
 bundle install 
 ```
-START SERVER
+Next, try starting the server:
 ```
 rails s
 ```
-SUCCESS!!
+If this succeeds, the next step is to issue the following command:
 ```
 rake db:setup
 ```
-DONE
+That should do the trick.
