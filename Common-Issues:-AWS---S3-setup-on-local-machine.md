@@ -1,32 +1,32 @@
-# Setup an amazon S3 bucket for use with OpenFarm
+# Set Up an Amazon S3 Bucket for Use with OpenFarm
 
-## About the Openfarm setup
+## About the Openfarm Setup
 
- OpenFarm uses Amazon S3 for storage of media files such as profile and guide images.
+OpenFarm uses Amazon S3 for cloud storage of media files such as profile and guide images.
 
- OpenFarm has a a server side permission policy that is used by Rails and PaperClip for deleting / updating images and a 'client side' policy for users to dump unprocessed media into.
+OpenFarm has a server-side permission policy that Rails and PaperClip use when deleting / updating images and a &ldquo;client-side&rdquo; policy for users to dump unprocessed media into.
 
-## Why?
+## Why Have We Done It This Way?
 
- This setup is slightly more complicated than a direct upload setup, but creates a number of benefits such as:
+This setup is slightly more complicated than a direct upload setup, but creates a number of benefits such as:
 
-  * Freeing web workers from the resource intensive task of accepting large file uploads.
-  * Allows OpenFarm to be hosted on services like Heroku, where there is a 30 second request timeout.
-  * Allows the API to accept URLs of files hosted elsewhere (not just S3, but services like Imgur/Wordpress Etc..)
-  * POSTing URLs instead of files means we can defer the process of downloading/cropping/resizing images to a background worker which creates a better experience for API and Website users.
-  * We can pay a third party (currently S3) to manage the file storage infastructure, which frees up developers to work on more pertinent tasks and features.
+  * It frees web workers from the resource-intensive task of accepting large file uploads.
+  * It allows OpenFarm to be hosted on services like Heroku, where there is a 30 second request timeout.
+  * It allows the API to accept URLs of files hosted elsewhere (not just S3, but services like Imgur/Wordpress, etc.)
+  * By POSTing URLs instead of files, we can defer the process of downloading/cropping/resizing images to a background worker which creates a better experience for API and Website users.
+  * We can pay a third party (currently S3) to manage the file storage infrastructure, which frees up developers to work on more pertinent tasks and features.
 
-## Client Side Setup for S3
+## A Step-by-Step Guide to Client-Side Setup for S3
 
-1. Create a new S3 bucket. I won't explain this part as Google search results will do a pretty good job.
-2. Paste the config listed under "CORS Config" by clicking "Edit CORS config" under "Permissions" within the Bucket settings panel.
-3. Create an IAM user for the S3 bucket (click under "My Account" => "Security Credentials" in the top right). BE SURE TO COPY THE CREDENTIALS NOW. IT IS YOUR ONLY CHANCE TO DO SO.
-4. Paste the credentials into `app_environment_variables.rb` See `app_environment_variables.rb.example` for more info.
-5. Create the IAM permissions listed in "IAM Policy - Client" below.
-6. Create the IAM permissions listed in "IAM Policy - Client" below.
-6. Your bucket should be ready to take uploads at this point.
-7. (Suggested, not required) Under the 'lifecycle' tab in your S3 bucket, set objects within `temp/` to expire after a day. If you don't do this, they will pile up.
-8. Raise an issue when this doesn't work.
+ 1. Create a new S3 bucket. ([Search Google](https://www.google.com/search?q=how+to+create+a+new+s3+bucket&oq=how+to+create+a+new+s3+bucket) if you don&#8217;t know how to do this.)
+ 1. Paste the config listed under "CORS Config" by clicking "Edit CORS config" under "Permissions" within the Bucket settings panel.
+ 1. Create an IAM user for the S3 bucket (click under "My Account" => "Security Credentials" in the top right). BE SURE TO COPY THE CREDENTIALS NOW. IT IS YOUR ONLY CHANCE TO DO SO.
+ 1. Paste the credentials into `app_environment_variables.rb` See `app_environment_variables.rb.example` for more info.
+ 1. Create the IAM permissions listed in "IAM Policy - Client" below.
+ 1. Create the IAM permissions listed in "IAM Policy - Client" below.
+ 1. Your bucket should be ready to take uploads at this point.
+ 1. (Suggested, not required) Under the 'lifecycle' tab in your S3 bucket, set objects within `temp/` to expire after a day. If you don't do this, they will pile up.
+ 1. Raise an issue when this doesn't work.
 
 ### CORS Config
 
