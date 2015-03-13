@@ -19,7 +19,7 @@ This setup is slightly more complicated than a direct upload setup, but creates 
 ## A Step-by-Step Guide to Client-Side Setup for S3
 
  1. Create a new S3 bucket. ([Search Google](https://www.google.com/search?q=how+to+create+a+new+s3+bucket&oq=how+to+create+a+new+s3+bucket) if you don&#8217;t know how to do this.)
- 1. In the Bucket settings panel, select **Permissions** > **Add CORS Configuration**. 
+ 1. In the Bucket settings panel, select **Permissions** > **Add CORS Configuration**. <br /> ![Add CORS Configuration](https://cloud.githubusercontent.com/assets/4491168/6646919/b39599c8-c986-11e4-937e-c48f7a426f5f.png)
  1. Replace the sample configuration by pasting in the following configuration:<blockquote><pre>
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"&gt;
@@ -29,11 +29,11 @@ This setup is slightly more complicated than a direct upload setup, but creates 
         &lt;AllowedMethod&gt;PUT&lt;/AllowedMethod&gt;
         &lt;AllowedHeader&gt;\*&lt;/AllowedHeader&gt;
     &lt;/CORSRule&gt;
-&lt;/CORSConfiguration&gt;</pre></blockquote>
+&lt;/CORSConfiguration&gt;</pre></blockquote> ![CORS Configuration Editor](https://cloud.githubusercontent.com/assets/4491168/6646921/b39e53ce-c986-11e4-9db0-1b67ee9ac21a.png)
  1. Click **Save**. Click **Close**.
- 1. Create an IAM user for the S3 bucket. Select **_my account_** > **Security Credentials** in the top right of the page, then click **Get Started with IAM Users** in the pop-up dialog.
- 1. Click **Create New Users**. Enter at least one user name, and check the **Generate an access key for each user** checkbox if it is not already checked. Click **Create**.
- 1. Click **Show User Security Credentials**. _Be sure to copy these credentials to some local textfile now. It is your only chance to do so._ You can download the credentials to a local file or simply copy-and-paste. Click **Close**.
+ 1. Create an IAM user for the S3 bucket. Select **_my account_** > **Security Credentials** in the top right of the page, then click **Get Started with IAM Users** in the pop-up dialog. <br /> ![Security Credentials](https://cloud.githubusercontent.com/assets/4491168/6646924/b3ace984-c986-11e4-875e-471f8b78d09a.png) ![Get Started with IAM Users](https://cloud.githubusercontent.com/assets/4491168/6646923/b3a9ca7e-c986-11e4-91c5-cdde989ada9b.png)
+ 1. Click **Create New Users**. Enter at least one user name, and check the **Generate an access key for each user** checkbox if it is not already checked. Click **Create**. <br /> ![Create User](https://cloud.githubusercontent.com/assets/4491168/6646922/b3a0fcf0-c986-11e4-91f8-99eed1b6380d.png)
+ 1. Click **Show User Security Credentials**. _Be sure to copy these credentials to some local textfile now. It is your only chance to do so._ You can download the credentials to a local file or simply copy-and-paste. Click **Close**. <br /> ![Show User Security Credentials](https://cloud.githubusercontent.com/assets/4491168/6646925/b3afe152-c986-11e4-87bf-d9c18bb46386.png)
  1. Add the credentials to the file `config/app_environment_variables.rb`. The correct format is like this, though your bucket name and key values will be different:<pre>
 ENV['S3_BUCKET_NAME']        = 'mybucketname'
 ENV['S3_ACCESS_KEY']         = 'ABCDEFGHIJKLMNOPQRST'
