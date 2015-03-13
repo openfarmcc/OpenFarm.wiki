@@ -34,17 +34,21 @@ sudo apt-get update
 sudo apt-get install -y mongodb-org
 ```
 
-### 6. Install OpenFarm itself
+### 6. Install OpenFarm Itself
 To install OpenFarm, enter these commands:
 ```bash
 git clone https://github.com/openfarmcc/OpenFarm.git
 cd OpenFarm
 bundle install
+```
+
+### 7. Start and Test the OpenFarm Server
+OpenFarm has a web-based interface. When you install it on your own system, you are installing a web server, and to interact with it as a user would, you do so through your browser. Here are the final commands you need to issue to bring the server up and to connect to it with a browser:
+```bash
 rake db:setup
 echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
 rails s
 ```
-
 Then, visit [http://127.0.0.1:3000/](http://127.0.0.1:3000/) in your browser to see the OpenFarm web application running on your local machine.
 
 # Troubleshooting
@@ -203,3 +207,6 @@ echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_varia
 rails s
 ```
 That should do the trick.
+
+### Failure: 500 Internal Server Error
+500 errors can happen for a myriad of reasons. If you just started running your server by executing `rails s` and are immediately getting this error, it is possible that your mongo database is not yet running. You can start the database manually by issuing the command `monogod -dbpath db` in your OpenFarm directory.
