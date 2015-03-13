@@ -19,28 +19,32 @@ This setup is slightly more complicated than a direct upload setup, but creates 
 ## A Step-by-Step Guide to Client-Side Setup for S3
 
  1. Create a new S3 bucket. ([Search Google](https://www.google.com/search?q=how+to+create+a+new+s3+bucket&oq=how+to+create+a+new+s3+bucket) if you don&#8217;t know how to do this.)
- 1. In the Bucket settings panel, select **Permissions** > **Edit CORS config**. Paste in the configuration XML snippet shown below on this page under the heading &ldquo;CORS Config&rdquo;.
- 1. Create an IAM user for the S3 bucket (click under **My Account** > **Security Credentials** in the top right). _Be sure to copy these credentials now. It is your only chance to do so._
- 1. Paste the credentials into the file `config/app_environment_variables.rb`. See `config/app_environment_variables.rb.example` for more information on how to set up this file correctly.
+ 1. In the Bucket settings panel, select **Permissions** > **Add CORS Configuration**. 
+ 1. Replace the sample configuration by pasting in the following configuration:<blockquote><pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"&gt;
+    &lt;CORSRule&gt;
+        &lt;AllowedOrigin&gt;\*&lt;/AllowedOrigin&gt;
+        &lt;AllowedMethod&gt;POST&lt;/AllowedMethod&gt;
+        &lt;AllowedMethod&gt;PUT&lt;/AllowedMethod&gt;
+        &lt;AllowedHeader&gt;\*&lt;/AllowedHeader&gt;
+    &lt;/CORSRule&gt;
+&lt;/CORSConfiguration&gt;</pre></blockquote>
+ 1. Click **Save**. Click **Close**.
+ 1. Create an IAM user for the S3 bucket. Select **_my account_** > **Security Credentials** in the top right of the page, then click **Get Started with IAM Users** in the pop-up dialog.
+ 1. Click **Create New Users**. Enter at least one user name, and check the **Generate an access key for each user** checkbox if it is not already checked. Click **Create**.
+ 1. Click **Show User Security Credentials**. _Be sure to copy these credentials to some local textfile now. It is your only chance to do so._ You can download the credentials to a local file or simply copy-and-paste. Click **Close**.
+ 1. Add the credentials to the file `config/app_environment_variables.rb`. The correct format is like this, though your bucket name and key values will be different:<pre>
+ENV['S3_BUCKET_NAME']        = 'mybucketname'
+ENV['S3_ACCESS_KEY']         = 'ABCDEFGHIJKLMNOPQRST'
+ENV['S3_SECRET_KEY']         = 'a+/1SHdo8DbWX9/aBcDeFgHIjKLmnOpqrSTuVwx+'</pre>
+ 1. Click the user name of the user you have just created.
  1. Create the IAM permissions listed in the &ldquo;IAM Policy - Client&rdquo; section below.
  1. Create the IAM permissions listed in the &ldquo;IAM Policy - Server&rdquo; section below.
  1. Your bucket should be ready to take uploads at this point.
  1. (Suggested, not required) Under the **lifecycle** tab in your S3 bucket, set objects within `temp/` to expire after a day. If you don&#8217;t do this, they will pile up.
  1. Raise an issue when this doesn&#8217;t work.
 
-### CORS Config
-This is the XML snippet you should paste into your CORS config in the course of following the instructions above:
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-    <CORSRule>
-        <AllowedOrigin>*</AllowedOrigin>
-        <AllowedMethod>POST</AllowedMethod>
-        <AllowedMethod>PUT</AllowedMethod>
-        <AllowedHeader>*</AllowedHeader>
-    </CORSRule>
-</CORSConfiguration>
-```
 
 ### IAM Policy - Client
 
