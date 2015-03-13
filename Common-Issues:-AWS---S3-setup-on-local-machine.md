@@ -38,40 +38,22 @@ This setup is slightly more complicated than a direct upload setup, but creates 
 ENV['S3_BUCKET_NAME']        = 'mybucketname'
 ENV['S3_ACCESS_KEY']         = 'ABCDEFGHIJKLMNOPQRST'
 ENV['S3_SECRET_KEY']         = 'a+/1SHdo8DbWX9/aBcDeFgHIjKLmnOpqrSTuVwx+'</pre>
- 1. Click the user name of the user you have just created.
- 1. Create the IAM permissions listed in the &ldquo;IAM Policy - Client&rdquo; section below.
- 1. Create the IAM permissions listed in the &ldquo;IAM Policy - Server&rdquo; section below.
- 1. Your bucket should be ready to take uploads at this point.
- 1. (Suggested, not required) Under the **lifecycle** tab in your S3 bucket, set objects within `temp/` to expire after a day. If you don&#8217;t do this, they will pile up.
- 1. Raise an issue when this doesn&#8217;t work.
-
-
-### IAM Policy - Client
-
-These are the IAM client permissions you should set in the course of following the instructions above.
-
-**Note:** You need to replace the part that says `YOUR_NAME_HERE` with your name.
-
-```json
+ 1. Click **Policies*. If this is the first time you have used this part of the interface, there will be an introductory page: click **Get Started**.
+ 1. Click **Create Policy**.
+ 1. Select **Create Your Own Policy**.
+ 1. For **Policy Name** enter &ldquo;Client&rdquo;; for **Policy Document** enter the following (but replace `YOUR_NAME_HERE` with your name):<blockquote><pre>
 {
   "Version": "2012-10-17",
   "Statement": [
     {
       "Effect": "Allow",
-      "Action": ["s3:PutObject", "s3:PutObjectAcl"],
+      "Action": \["s3:PutObject", "s3:PutObjectAcl"\],
       "Resource": "arn:aws:s3:::YOUR_NAME_HERE/temp/*"
     }
   ]
-}
-```
-
-### IAM Policy - Server
-
-These are the IAM server permissions you should set in the course of following the instructions above.
-
-**Note:** You need to replace the part that says `YOUR_NAME_HERE` with your name.
-
-```json
+}</pre></blockquote>
+ 1. Click **Create Policy**.
+ 1. Again click **Create Policy** and select **Create Your Own Policy**. For **Policy Name** enter &ldquo;Server&rdquo;; for **Policy Document** enter the following (but replace `YOUR_NAME_HERE` with your name):<blockquote><pre>
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -90,5 +72,14 @@ These are the IAM server permissions you should set in the course of following t
       ]
     }
   ]
-}
-```
+}</blockquote></pre>
+ 1. Your bucket should be ready to take uploads at this point.
+ 1. The following steps are suggested (not required) in order to set objects in the `temp/` directory to expire after a day. If you don&#8217;t do this, they will pile up.
+   1. Select **Services** > **S3**
+   1. In the list of buckets, click on the bucket you created earlier.
+   1. Click **Properties** and select **Lifecycle** from the accordion menu
+   1. Click **Add Rule**.
+   1. Next to **Apply the Rule to:** select **A Prefix** and enter &ldquo;<tt>temp/</tt>&rdquo; in the input box. Click **Configure Rule &gt;**
+   1. From the **Action on Objects** drop-down menu select **Permanently Delete Only**; set the **Permanently Delete** input setting to &ldquo;<tt>1</tt>&rdquo; **days after the object's creation date.** Click **Review &gt;**
+   1. Review your rule and name it if you want to (it will be named &ldquo;Rule for: temp/&rdquo; by default), then click **Create and Activate Rule**.
+ 1. Raise an issue if this doesn&#8217;t work.
