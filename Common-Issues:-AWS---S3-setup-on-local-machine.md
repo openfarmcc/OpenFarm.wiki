@@ -38,9 +38,9 @@ This setup is slightly more complicated than a direct upload setup, but creates 
 ENV['S3_BUCKET_NAME']        = 'mybucketname'
 ENV['S3_ACCESS_KEY']         = 'ABCDEFGHIJKLMNOPQRST'
 ENV['S3_SECRET_KEY']         = 'a+/1SHdo8DbWX9/aBcDeFgHIjKLmnOpqrSTuVwx+'</pre>
- 1. Click **Policies*. If this is the first time you have used this part of the interface, there will be an introductory page: click **Get Started**.
- 1. Click **Create Policy**.
- 1. Select **Create Your Own Policy**.
+ 1. Click **Policies**. If this is the first time you have used this part of the interface, there will be an introductory page: if so, click **Get Started**. <br /> ![managedpolicies](https://cloud.githubusercontent.com/assets/4491168/6647578/11059aa8-c98d-11e4-9d21-af065dc303d9.png)
+ 1. Click **Create Policy**. <br /> ![createpolicy](https://cloud.githubusercontent.com/assets/4491168/6647574/10dd96ac-c98d-11e4-95a5-50f615571bbb.png)
+ 1. Select **Create Your Own Policy**. <br /> ![createyourownpolicy](https://cloud.githubusercontent.com/assets/4491168/6647575/10eed1f6-c98d-11e4-89e2-5c397980665b.png)
  1. For **Policy Name** enter &ldquo;Client&rdquo;; for **Policy Document** enter the following (but replace `YOUR_NAME_HERE` with your name):<blockquote><pre>
 {
   "Version": "2012-10-17",
@@ -51,7 +51,7 @@ ENV['S3_SECRET_KEY']         = 'a+/1SHdo8DbWX9/aBcDeFgHIjKLmnOpqrSTuVwx+'</pre>
       "Resource": "arn:aws:s3:::YOUR_NAME_HERE/temp/*"
     }
   ]
-}</pre></blockquote>
+}</pre></blockquote> ![iampolicyclient](https://cloud.githubusercontent.com/assets/4491168/6647576/10f10322-c98d-11e4-85c8-4c547e4fe119.png)
  1. Click **Create Policy**.
  1. Again click **Create Policy** and select **Create Your Own Policy**. For **Policy Name** enter &ldquo;Server&rdquo;; for **Policy Document** enter the following (but replace `YOUR_NAME_HERE` with your name):<blockquote><pre>
 {
@@ -75,11 +75,11 @@ ENV['S3_SECRET_KEY']         = 'a+/1SHdo8DbWX9/aBcDeFgHIjKLmnOpqrSTuVwx+'</pre>
 }</blockquote></pre>
  1. Your bucket should be ready to take uploads at this point.
  1. The following steps are suggested (not required) in order to set objects in the `temp/` directory to expire after a day. If you don&#8217;t do this, they will pile up.
-   1. Select **Services** > **S3**
+   1. Select **Services** > **S3** <br /> ![servicess3](https://cloud.githubusercontent.com/assets/4491168/6647580/111cac5c-c98d-11e4-856b-4ddb700c8e94.png)
    1. In the list of buckets, click on the bucket you created earlier.
-   1. Click **Properties** and select **Lifecycle** from the accordion menu
+   1. Click **Properties** and select **Lifecycle** from the accordion menu. <br /> ![lifecycle](https://cloud.githubusercontent.com/assets/4491168/6647577/10f5215a-c98d-11e4-97e5-c0f4fd58890a.png)
    1. Click **Add Rule**.
-   1. Next to **Apply the Rule to:** select **A Prefix** and enter &ldquo;<tt>temp/</tt>&rdquo; in the input box. Click **Configure Rule &gt;**
-   1. From the **Action on Objects** drop-down menu select **Permanently Delete Only**; set the **Permanently Delete** input setting to &ldquo;<tt>1</tt>&rdquo; **days after the object's creation date.** Click **Review &gt;**
+   1. Next to **Apply the Rule to:** select **A Prefix** and enter &ldquo;<tt>temp/</tt>&rdquo; in the input box. Click **Configure Rule &gt;** <br /> ![applytheruleto](https://cloud.githubusercontent.com/assets/4491168/6647573/10d985f8-c98d-11e4-922b-383441108bde.png)
+   1. From the **Action on Objects** drop-down menu select **Permanently Delete Only**; set the **Permanently Delete** input setting to &ldquo;<tt>1</tt>&rdquo; **days after the object's creation date.** Click **Review &gt;** <br /> ![permanentlydelete](https://cloud.githubusercontent.com/assets/4491168/6647579/11095206-c98d-11e4-8060-74baac526b80.png)
    1. Review your rule and name it if you want to (it will be named &ldquo;Rule for: temp/&rdquo; by default), then click **Create and Activate Rule**.
  1. Raise an issue if this doesn&#8217;t work.
