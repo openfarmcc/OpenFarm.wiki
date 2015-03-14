@@ -1,5 +1,3 @@
-# Set Up an Amazon S3 Bucket for Use with OpenFarm
-
 ## About the Openfarm Setup
 
 OpenFarm uses Amazon S3 for cloud storage of media files such as profile and guide images.
