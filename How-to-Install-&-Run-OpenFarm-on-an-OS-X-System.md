@@ -74,7 +74,16 @@ rails s
 
 #### elasticsearch error: Unsupported major.minor version
 
-@#$% if I know.
+If you run into this problem when trying to execute elasticsearch, add the following line to your `~/.bash_profile` file:
+```
+export JAVA_HOME="/Library/Internet Plug-Ins/JavaAppletPlugin.plugin/Contents/Home"
+```
+Then open up a new terminal and try to start elasticsearch again
+```bash
+elasticsearch start
+```
+
+
 
 ### Failed due to Java not being installed
 If the process fails because Java is not installed, install it with the following commands:
