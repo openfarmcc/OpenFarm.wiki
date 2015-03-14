@@ -108,5 +108,5 @@ sudo chown -R myname /data
 ```
 Then try starting MongoDB again:
 ```bash
-mongodb
+mongod
 ```
