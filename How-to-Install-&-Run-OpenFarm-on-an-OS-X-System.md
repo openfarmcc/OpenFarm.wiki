@@ -1,7 +1,7 @@
 Follow these instructions to install and run OpenFarm (and the software it depends on) on a Mac OS X system:
 
 ### 1. Install [Git](http://git-scm.com/)
-If you are running Movericks (10.9) or later, simply try to run `git` from the command line. If you already have Git installed, you will see command usage information. If you do not have Git installed, you will be prompted to install it.
+If you are running Mavericks (10.9) or later, simply try to run `git` from the command line. If you already have Git installed, you will see command usage information. If you do not have Git installed, you will be prompted to install it.
 
 Otherwise, visit [http://git-scm.com/download/mac](http://git-scm.com/download/mac) to download and install Git.
 
@@ -16,23 +16,10 @@ brew install ruby
 Visit [http://installrails.com](http://installrails.com) for easy-to-follow, step-by-step instructions for how to install Rails on various versions of OS X.
 
 ### 4. Install [ElasticSearch](https://www.elastic.co/)
-This is more complex as ElasticSearch is not found in standard Ubuntu repositories. If you try to simply `apt-get install` you will see the error &ldquo;E: Unable to locate package elasticsearch&rdquo;. Instead, enter the following commands, which will add ElasticSearch&#8217;s repository to apt and will install and configure ElasticSearch appropriately:
-
-```bash
-wget -qO - https://packages.elasticsearch.org/GPG-KEY-elasticsearch | sudo apt-key add -
-sudo add-apt-repository "deb http://packages.elasticsearch.org/elasticsearch/1.4/debian stable main"
-sudo apt-get update && sudo apt-get install elasticsearch
-sudo update-rc.d elasticsearch defaults 95 10
-```
+To install ElasticSearch, follow the instructions at [this page](http://www.elastic.co/guide/en/elasticsearch/guide/_installing_elasticsearch.html).
 
 ### 5. Install [MongoDB](http://www.mongodb.org/)
-Use the following commands to install MongoDB:
-```bash
-sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
-echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
-sudo apt-get update
-sudo apt-get install -y mongodb-org
-```
+To install MongoDB, follow the instructions at [this page](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-os-x/).
 
 ### 6. Install OpenFarm Itself
 To install OpenFarm, enter these commands:
