@@ -83,6 +83,36 @@ Then open up a new terminal and try to start elasticsearch again
 elasticsearch start
 ```
 
+### Failure: Could not connect to a primary node for replica set...
+
+This indicates that MongoDB is not executing. Issue the following command:
+```bash
+mongod
+```
+and then try again.
+
+#### Failure: dbpath (/data/db) does not exist
+
+Create this directory with the following commands:
+```bash
+sudo mkdir /data
+sudo mkdir /data/db
+```
+Then issue the following command:
+```bash
+whoami
+```
+This will tell you your account name. Use this name to set the ownership of the `/data/` directory you just made, by issuing the following command (replacing `myname` with the account name you got back when you issued the `whoami` command):
+```bash
+sudo chown -R myname /data
+```
+Then try starting MongoDB again:
+```bash
+mongodb
+```
+
+
+
 
 
 ### Failed due to Java not being installed
