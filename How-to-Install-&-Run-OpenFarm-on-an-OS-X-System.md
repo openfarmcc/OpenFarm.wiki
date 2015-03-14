@@ -18,6 +18,11 @@ Visit [http://installrails.com](http://installrails.com) for easy-to-follow, ste
 ### 4. Install [ElasticSearch](https://www.elastic.co/)
 To install ElasticSearch, follow the instructions at [this page](http://www.elastic.co/guide/en/elasticsearch/guide/_installing_elasticsearch.html).
 
+You may need to first install Java with a command like
+```
+brew install Caskroom/cask/java
+```
+
 ### 5. Install [MongoDB](http://www.mongodb.org/)
 To install MongoDB, follow the instructions at [this page](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-os-x/).
 
@@ -39,6 +44,63 @@ rails s
 Then, visit [http://127.0.0.1:3000/](http://127.0.0.1:3000/) in your browser to see the OpenFarm web application running on your local machine. There is a default administrator account and password: `admin@admin.com` and `admin123`.
 
 # Troubleshooting
+
+### Failed connect to localhost:9200: Connection refused
+
+This indicates that ElasticSearch is not running, or that it was not properly installed (consider going back to the step above where you install ElasticSearch and try it again to make sure it sticks; make sure to install Java if you have not already done so).
+
+You can check if ElasticSearch is running by issuing the following command:
+```bash
+curl http://localhost:9200
+```
+If that command returns a 200 HTTP status code, ElasticSearch is running. If you instead see a message like "curl: (7) Failed to connect to localhost port 9200: Connection refused" this indicates that ElasticSearch is probably not running.
+
+If ElasticSearch _is_ running but you still encounter this error, try setting an environment variable to explicitly point to the correct location by adding the following line to the file `config/app_environment_variables.rb` (create the file if it does not already exist):
+```ruby
+ENV['ELASTICSEARCH_URL'] = 'http://127.0.0.1:9200'
+```
+If ElasticSearch is _not_ running, you can start it with the following command:
+
+```bash
+elasticsearch start
+```
+Then try the bundle process again:
+```bash
+bundle install
+rake db:setup
+echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
+rails s
+```
+
+#### elasticsearch error: Unsupported major.minor version
+
+@#$% if I know.
+
+### Failed due to Java not being installed
+If the process fails because Java is not installed, install it with the following commands:
+```bash
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt-get install oracle-java7-installerx	
+
+export JAVA_HOME=jdk-install-dir
+export PATH=$JAVA_HOME/bin:$PATH
+```
+
+Then start ElasticSearch with this command:
+```bash
+sudo /etc/init.d/elasticsearch start
+```
+And finally start the server:
+```bash
+bundle install
+rake db:setup
+echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
+rails s
+```
+
+
+
 ### Failed: Your Ruby version is 1.9.3, but your Gemfile specified 2.2.0 
 First, install [RVM](https://rvm.io/):
 ```bash
@@ -86,53 +148,6 @@ Then attempt to install patron again:
 sudo gem install patron
 ```
 And finally, reattempt the process:
-```bash
-bundle install
-rake db:setup
-echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
-rails s
-```
-
-### Failed, cannot connect to localhost port 9200
-This is a problem with ElasticSearch. This may be because it is not running. You can check if ElasticSearch is running by issuing the following command:
-```bash
-curl http://localhost:9200
-```
-If that command returns a 200 HTTP status code, ElasticSearch is running. If you instead see a message like "curl: (7) Failed to connect to localhost port 9200: Connection refused" this indicates that ElasticSearch is probably not running.
-
-If ElasticSearch _is_ running but you still encounter this error, try setting an environment variable to explicitly point to the correct location by adding the following line to the file `config/app_environment_variables.rb` (create the file if it does not already exist):
-```ruby
-ENV['ELASTICSEARCH_URL'] = 'http://127.0.0.1:9200'
-```
-If ElasticSearch is _not_ running, you can start it with the following command:
-
-```bash
-sudo /etc/init.d/elasticsearch start
-```
-Then try the bundle process again:
-```bash
-bundle install
-rake db:setup
-echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
-rails s
-```
-
-### Failed due to Java not being installed
-If the process fails because Java is not installed, install it with the following commands:
-```bash
-sudo add-apt-repository ppa:webupd8team/java
-sudo apt-get update
-sudo apt-get install oracle-java7-installerx	
-
-export JAVA_HOME=jdk-install-dir
-export PATH=$JAVA_HOME/bin:$PATH
-```
-
-Then start ElasticSearch with this command:
-```bash
-sudo /etc/init.d/elasticsearch start
-```
-And finally start the server:
 ```bash
 bundle install
 rake db:setup
