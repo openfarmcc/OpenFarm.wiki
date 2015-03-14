@@ -6,6 +6,8 @@ OpenFarm uses Amazon S3 for cloud storage of media files such as profile and gui
 
 OpenFarm has a server-side permission policy that Rails and PaperClip use when deleting / updating images and a &ldquo;client-side&rdquo; policy for users to dump unprocessed media into.
 
+__*NOTE: You should not need to set up AWS to do image uploading on your local instance. On development environments OpenFarm defaults to the standard Rails upload methods. If you want to set up AWS to work on that process, please proceed.*__
+
 ## Why Have We Done It This Way?
 
 This setup is slightly more complicated than a direct upload setup, but creates a number of benefits such as:
