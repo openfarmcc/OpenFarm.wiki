@@ -3,6 +3,8 @@
 OpenFarm provides users with a publicly accessible, [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer), [JSON](http://json.org/) API. **This API is still in an alpha state.** The API can and will change abruptly and without notice.
 
 To use the API, send HTTP requests to the same server/port on which your OpenFarm website is found. If you are running the server on your own machine, this will probably be [http://127.0.0.1:3000/](http://127.0.0.1:3000/).  The [Advanced REST Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo) is a useful Chrome extension with which you can manipulate the parameters of REST requests and see how they operate.
+
+The OpenFarm REST API is a little quirky in that it sometimes passes parameters to its GET requests rather than representing the parameters in the resource name itself. So for instance, in order to search for a crop, rather than requesting a resource with a request like `GET /api/crops/query/foo` you would issue a request like `GET /api/crops?query="foo"`.
  
 ### Cross Origin Resource Sharing (CORS)
 
