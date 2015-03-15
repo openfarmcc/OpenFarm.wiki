@@ -24,6 +24,8 @@ Example:
 Authorization: Token token=fred@yahoo.com:123xycsefsdfsdfsdffs
 ```
 
+You can use the same token for all subsequent requests until the time when the token expires or you deliberately revoke the token with a `DELETE` request.
+
 ## How Do I Upload Images and Files to the API?
 
 ### File Uploads (The Easy Way)
