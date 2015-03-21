@@ -14,7 +14,7 @@ This document aims to outline in more detail what our goals are, where we are no
 
 # Long Term Goals
 
-1. Basics: It should be free, easy, educational, and convenient to share and read personal plant and crop growing guides from users around the world.
+1. Basics: It should be free, easy, educational, and convenient to share and read personal plant and crop growing guides from members around the world.
 2. People should be able to add their own guides.
 3. People should be able to save guides and relate them to their own garden.
 4. People should be able to learn about all variety of crops and access details about those crops from a wide variety of open data sources.
