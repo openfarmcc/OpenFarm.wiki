@@ -1,6 +1,6 @@
 Designs have been largely landed on, but feel free to start new conversations about them. 
 
-### User Flow
+### Member Flow
 
 ![User Flow](https://camo.githubusercontent.com/747b2b53951202c2760ce12226dbddd2672cc68f/687474703a2f2f692e696d6775722e636f6d2f596f774971314e2e6a7067)
 
