@@ -35,7 +35,7 @@ bundle install
 ```
 
 ### 7. Start and Test the OpenFarm Server
-OpenFarm has a web-based interface. When you install it on your own system, you are installing a web server, and to interact with it as a user would, you do so through your browser. Here are the final commands you need to issue to bring the server up and to connect to it with a browser:
+OpenFarm has a web-based interface. When you install it on your own system, you are installing a web server, and to interact with it as a member would, you do so through your browser. Here are the final commands you need to issue to bring the server up and to connect to it with a browser:
 ```bash
 rake db:setup
 echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
