@@ -1,6 +1,6 @@
 ## Overview
 
-OpenFarm provides users with a publicly accessible, [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer), [JSON](http://json.org/) API. **This API is still in an alpha state.** The API can and will change abruptly and without notice.
+OpenFarm provides members with a publicly accessible, [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer), [JSON](http://json.org/) API. **This API is still in an alpha state.** The API can and will change abruptly and without notice.
 
 To use the API, send HTTP requests to the same server/port on which your OpenFarm website is found. If you are running the server on your own machine, this will probably be [http://127.0.0.1:3000/](http://127.0.0.1:3000/).  The [Advanced REST Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo) is a useful Chrome extension with which you can manipulate the parameters of REST requests and see how they operate.
 
@@ -12,7 +12,7 @@ The OpenFarm API [supports CORS](http://enable-cors.org/). This means that brows
 
 ## Token Authentication
 
-To use some features of the API you must be authenticated. Currently, the API authenticates users via token authentication. Tokens auto expire 30 days after their creation date, at which point a user must re-authenticate with the server. Here are some examples of token interactions:
+To use some features of the API you must be authenticated. Currently, the API authenticates members via token authentication. Tokens auto expire 30 days after their creation date, at which point a member must re-authenticate with the server. Here are some examples of token interactions:
 
  * [Create a token](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#post-apitoken)
  * [Destroy a token](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#delete-apitoken)
@@ -42,7 +42,7 @@ You can use the same token for all subsequent requests until the time when the t
    * An AWS public access key (&ldquo;`key`&rdquo; field)
  1. Do an HTTP `POST` request with the following fields:
    * `success_action_status` set to `201`. If you do not set this, AWS will not give you an XML response, which you need to know the fully-formed URL of your temp file.
-   * `key` set to `temp/SOME_UNIQUE_IDENTIFIER.jpg`. This is the filename of your tempfile. Client-side users are only allowed to put files into the `temp/` folder.
+   * `key` set to `temp/SOME_UNIQUE_IDENTIFIER.jpg`. This is the filename of your tempfile. Client-side members are only allowed to put files into the `temp/` folder.
    * `acl` key set to `public-read`.
    * `Content-Type` usually set to something like `image/jpeg` depending on the file variety
    * `AWSAccessKeyId` set to the `key` given in step 1.
