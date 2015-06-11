@@ -170,6 +170,13 @@ echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_varia
 rails s
 ```
 
+### Failed: RSpec fails to upload/edit images
+Make sure you have imagemagick installed:
+
+```
+sudo apt-get install imagemagick
+```
+
 ### Failed: Connection timed out
 A failure of this sort will look something like this:
 ```
