@@ -4,6 +4,7 @@
  * [[FAQ]]
  * [[Design]]
  * [[Project Roadmap]]
+ * [[User-Flows]]
  * [Readme](https://github.com/openfarmcc/OpenFarm/blob/master/README.md)
 
 **Development**
