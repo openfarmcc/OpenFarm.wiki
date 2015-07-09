@@ -11,10 +11,11 @@ Structure is:
 ### Accounts
 * *Normal log in* Access home page, click on log in, 
 * *Forgot password* Access home page, click on log in, enter e-mail and wrong password, get notified of mistake, 
-* *Normal register* Access home page, click on register, 
+* *Normal register* Access home page, click on register
 * *Delete account*
 * *Add favorite crop*
 * *Add profile picture*
+* *Set favorite crop* user logs in, user sets favorite crop.
 
 ### Guides
 
