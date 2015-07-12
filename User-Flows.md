@@ -13,9 +13,11 @@ Structure is:
 * *Forgot password* Access home page, click on log in, enter e-mail and wrong password, get notified of mistake, 
 * *Normal register* Access home page, click on register
 * *Delete account*
-* *Add favorite crop*
 * *Add profile picture*
-* *Set favorite crop* user logs in, user sets favorite crop.
+
+#### Favorite Crops
+* *Set favorite crop for the first time* user accesses their profile page and they haven't set a favorite crop yet. They type in their favorite crop, select it, and it gets set.
+* *Edit favorite time* user accesses their profile page. User sees what their favorite crop is. Clicks on "edit favorite crop". They choose a new favorite crop.
 
 ### Guides
 
