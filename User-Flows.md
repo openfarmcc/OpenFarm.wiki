@@ -38,6 +38,7 @@ Structure is:
 ### Gardens
 * *Create garden*
 * *Edit a garden*
+* *Edit a garden and add an image*
 * *Delete a garden*
 
 ## Future Flows
