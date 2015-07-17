@@ -22,8 +22,10 @@ Structure is:
 ### Guides
 
 * *View guide*
-* *Edit guide*
-* *Edit guide if don't own guide*
+* *Edit a guide*
+* *Fail to edit a guide if don't own guide*
+* *Upload action pictures to a guide*
+* *Edit 
 * *Add guide to garden*
 * *Delete guide*
 * *See compatibility score*
