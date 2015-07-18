@@ -9,11 +9,11 @@ Structure is:
 ## Existing Flows
 
 ### Accounts
-* *Normal log in* Access home page, click on log in, 
-* *Forgot password* Access home page, click on log in, enter e-mail and wrong password, get notified of mistake, 
-* *Normal register* Access home page, click on register
-* *Delete account*
-* *Add profile picture*
+* *Normal log in* Access homepage, click on log in, 
+* *Forgot password* Access homepage, click on log in, enter e-mail and wrong password, get notified of mistake, 
+* *Normal register* Access homepage, click on register
+* *Delete account* Access homepage, click on "Account Settings" (must be logged in), enter current password, click "Permanently Delete Account"
+* *Change profile picture* Access homepage, click on "My Profile" (must be logged in), click on "Edit Profile", click on "Leaf icon", select image, wait for upload to finish, click "Save Changes"
 
 #### Favorite Crops
 * *Set favorite crop for the first time* Member accesses their profile page and they haven't set a favorite crop yet. They type in their favorite crop, select it, and it gets set.
@@ -27,7 +27,7 @@ Structure is:
 * *Upload action pictures to a guide*
 * *Add guide to garden* Access Guide page, click "Add to Garden", select Garden (member must have a garden)
 * *Delete Guide 1* Access Guide page (that current member owns), click "Delete Guide", click confirmation dialog, Guide is deleted
-* *Delete Guide 2* Access Member Profile (of current member), click "trash can icon" next to Guide, click confirmation dialog, Guide is deleted (current member must have a Guide)
+* *Delete Guide 2* Access Member Profile (of current member), click "trashcan icon" next to Guide, click confirmation dialog, Guide is deleted (current member must have a Guide)
 * *See compatibility score* Access Guide page (must be logged in)
 
 ### Crops
