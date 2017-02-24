@@ -83,3 +83,5 @@ ENV['S3_SECRET_KEY']         = 'a+/1SHdo8DbWX9/aBcDeFgHIjKLmnOpqrSTuVwx+'</pre>
    1. From the **Action on Objects** drop-down menu select **Permanently Delete Only**; set the **Permanently Delete** input setting to &ldquo;<tt>1</tt>&rdquo; **days after the object's creation date.** Click **Review &gt;** <br /> ![permanentlydelete](https://cloud.githubusercontent.com/assets/4491168/6647579/11095206-c98d-11e4-8060-74baac526b80.png)
    1. Review your rule and name it if you want to (it will be named &ldquo;Rule for: temp/&rdquo; by default), then click **Create and Activate Rule**.
  1. Raise an issue if this doesn&#8217;t work.
+
+Note that it might take some time for your bucket's name to be properly propagated through DNS. In the mean time you might get 307 redirect preflight error messages.
