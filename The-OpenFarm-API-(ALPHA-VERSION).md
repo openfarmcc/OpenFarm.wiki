@@ -14,8 +14,8 @@ The OpenFarm API [supports CORS](http://enable-cors.org/). This means that brows
 
 To use some features of the API you must be authenticated. Currently, the API authenticates members via token authentication. Tokens auto expire 30 days after their creation date, at which point a member must re-authenticate with the server. Here are some examples of token interactions:
 
- * [Create a token](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#post-apitoken)
- * [Destroy a token](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#delete-apitoken)
+ * [Create a token](https://github.com/FarmBot/OpenFarm/blob/master/docs/api_docs.md#post-apitoken)
+ * [Destroy a token](https://github.com/FarmBot/OpenFarm/blob/master/docs/api_docs.md#delete-apitoken)
 
 To use those parts of the API that require authentication, create a token and then add it to your HTTP REST request by adding a request header with the following format: `Authorization: Token token=YOUR_TOKEN_HERE`.
 
@@ -31,7 +31,7 @@ You can use the same token for all subsequent requests until the time when the t
 ### File Uploads (The Easy Way)
 
  1. Host the image somewhere else (Your own server, Imgur, Photobucket, Flickr, whatever&hellip;)
- 1. Post the fully-formed image URL to the API as an attribute (e.g. if you are making a `guide` set `{"featured_image":"http://lolcats.com/icanhaz.png"}` within the appropriate field. [Here is an example from the API docs](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#post-apiguides-1).
+ 1. Post the fully-formed image URL to the API as an attribute (e.g. if you are making a `guide` set `{"featured_image":"http://lolcats.com/icanhaz.png"}` within the appropriate field. [Here is an example from the API docs](https://github.com/FarmBot/OpenFarm/blob/master/docs/api_docs.md#post-apiguides-1).
  1. A background worker will download the supplied URL and copy it to our file hosting server via a delayed job.
 
 ### File Uploads (The Less-Easy Way)
@@ -57,8 +57,8 @@ We use an automatic documentation generator that shows example API requests base
 
 #### Some usage examples:
  
- * [Find a Crop](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#get-apicrops)
- * [Create a Guide (with an image)](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#post-apiguides-1)
- * [Update a Guide](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md#put-apiguides5443cfd9736d61104bd00000)
+ * [Find a Crop](https://github.com/FarmBot/OpenFarm/blob/master/docs/api_docs.md#get-apicrops)
+ * [Create a Guide (with an image)](https://github.com/FarmBot/OpenFarm/blob/master/docs/api_docs.md#post-apiguides-1)
+ * [Update a Guide](https://github.com/FarmBot/OpenFarm/blob/master/docs/api_docs.md#put-apiguides5443cfd9736d61104bd00000)
 
-You can view all possible API interactions in [the API documentation file](https://github.com/FarmBot/OpenFarm/blob/master/api_docs.md)
+You can view all possible API interactions in [the API documentation file](https://github.com/FarmBot/OpenFarm/blob/master/docs/api_docs.md)
