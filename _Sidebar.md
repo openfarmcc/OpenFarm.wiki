@@ -14,7 +14,7 @@
  * [[Troubleshooting Common Issues|Common Issues]]
  * [[How to Set Up an Amazon S3 Bucket for Use with OpenFarm]]
  * [[Modular CSS|Modular CSS (by @growdigital)]]
- * [[The OpenFarm API|The OpenFarm API (ALPHA VERSION)]] and [API Documentation](https://github.com/openfarmcc/OpenFarm/blob/master/api_docs.md)
+ * [[The OpenFarm API|The OpenFarm API (ALPHA VERSION)]] and [API Documentation](https://github.com/openfarmcc/OpenFarm/blob/master/docs/api_docs.md)
  * [How to Use Docker and Fig](https://github.com/openfarmcc/OpenFarm/blob/master/docs/development.rst)
 
 **Deployment**
