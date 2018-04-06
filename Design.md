@@ -6,8 +6,7 @@ Designs have been largely landed on, but feel free to start new conversations ab
 
 ### Information Architecture
 
-![Information Architecture]
-(https://camo.githubusercontent.com/ce3bfef79a48db9bf8ab8c8e39d269e96689ceea/687474703a2f2f692e696d6775722e636f6d2f715a7a46344f5a2e6a7067)
+![Information Architecture](https://camo.githubusercontent.com/ce3bfef79a48db9bf8ab8c8e39d269e96689ceea/687474703a2f2f692e696d6775722e636f6d2f715a7a46344f5a2e6a7067)
 
 ### Page Designs
 
