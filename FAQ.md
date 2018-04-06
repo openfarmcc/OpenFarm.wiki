@@ -1,5 +1,3 @@
-# FAQ
-
 **[openfarm.cc/pages/faq](https://openfarm.cc/pages/faq)**
 
 ### How Can I help right now? 
