@@ -8,7 +8,7 @@
  * [Readme](https://github.com/openfarmcc/OpenFarm/blob/master/README.md)
 
 **Development**
- * [How to Contribute to OpenFarm](https://github.com/openfarmcc/OpenFarm/blob/master/CONTRIBUTING.md)
+ * [How to Contribute to OpenFarm](https://github.com/openfarmcc/OpenFarm/blob/master/docs/CONTRIBUTING.md)
  * [Code of Conduct](https://openfarm.cc/pages/code_of_conduct)
  * How to Install & Run OpenFarm [[on an OS X system|How to Install & Run OpenFarm on an OS X System]] and [[on an Ubuntu System|How to Install & Run OpenFarm on an Ubuntu System]]
  * [[Troubleshooting Common Issues|Common Issues]]
