@@ -4,7 +4,7 @@ We&#8217;re going to put together code style guides, content style guides, desig
 
 ### Installation
 
-We&#8217;ve got a thorough walkthrough of [[how to install and run everything on Ubuntu|How to Install & Run OpenFarm on an Ubuntu System]] and [[on Mac OS X|How to Install & Run OpenFarm on an OS X System]].
+We&#8217;ve got a thorough walkthrough of [how to install and run everything on Ubuntu](./How-to-Install-&-Run-OpenFarm-on-an-Ubuntu-System) and [on Mac OS X](./How-to-Install-&-Run-OpenFarm-on-an-OS-X-System).
 
 ### Code Style Guides
 
