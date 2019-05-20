@@ -1,4 +1,11 @@
-Follow these instructions to install and run OpenFarm (and the software it depends on) on an Ubuntu-like Linux system:
+Follow these instructions to install and run OpenFarm (and the software it depends on) on an Ubuntu-like (18.10) Linux system:
+
+### 0. Install libs and other dependencies
+```bash
+sudo apt update && sudo apt install -y zlib1g-dev libssl-dev libcurl4-gnutls-dev build-essential patch ruby-dev zlib1g-dev liblzma-dev openjdk-8-jre ruby ruby-dev rails imagemagick
+
+```
+
 
 ### 1. Install [Git](http://git-scm.com/)
 ```bash
@@ -16,26 +23,29 @@ sudo apt-get install rails
 ```
 
 ### 4. Install [ElasticSearch](https://www.elastic.co/)
+
+A specific version of Elastic is needed
+
 This is more complex as ElasticSearch is not found in standard Ubuntu repositories. If you try to simply `apt-get install` you will see the error &ldquo;E: Unable to locate package elasticsearch&rdquo;. Instead, enter the following commands, which will add ElasticSearch&#8217;s repository to apt and will install and configure ElasticSearch appropriately:
 
 ```bash
-wget -qO - https://packages.elasticsearch.org/GPG-KEY-elasticsearch | sudo apt-key add -
-sudo add-apt-repository "deb http://packages.elasticsearch.org/elasticsearch/1.4/debian stable main"
-sudo apt-get update && sudo apt-get install elasticsearch
-sudo update-rc.d elasticsearch defaults 95 10
+wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add - &&
+echo "deb https://artifacts.elastic.co/packages/6.x/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-6.x.list &&
+sudo apt-get update &&
+sudo apt-get install elasticsearch=6.5.1 &&
+sudo systemctl enable elasticsearch.service && 
+sudo systemctl start elasticsearch.service
 ```
 
 ### 5. Install [MongoDB](http://www.mongodb.org/)
 Use the following commands to install MongoDB:
 ```bash
-sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
-echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
-sudo apt-get update
-sudo apt-get install -y mongodb-org
+sudo apt install -y mongodb
 ```
 
 ### 6. Install OpenFarm Itself
 To install OpenFarm, enter these commands:
+if necessary, change Ruby version within Gemfile
 ```bash
 git clone https://github.com/openfarmcc/OpenFarm.git
 cd OpenFarm
@@ -45,8 +55,9 @@ bundle install
 ### 7. Start and Test the OpenFarm Server
 OpenFarm has a web-based interface. When you install it on your own system, you are installing a web server, and to interact with it as a member would, you do so through your browser. Here are the final commands you need to issue to bring the server up and to connect to it with a browser:
 ```bash
-rake db:setup
+
 echo "ENV['SECRET_KEY_BASE'] = '$(rake secret)'" >> config/app_environment_variables.rb
+rake db:setup
 rails s
 ```
 Then, visit [http://127.0.0.1:3000/](http://127.0.0.1:3000/) in your browser to see the OpenFarm web application running on your local machine. There is a default administrator account and password: `admin@admin.com` and `admin123`.
